@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine Mini Game 💖</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff69b4, #a855f7);
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    .card {
+      position: relative;
+      background: white;
+      padding: 35px 45px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+      z-index: 2;
+    }
+
+    h1 {
+      color: #d946ef;
+      margin-bottom: 15px;
+    }
+
+    .score {
+      font-size: 1rem;
+      margin-bottom: 15px;
+      color: #ec4899;
+      font-weight: bold;
+    }
+
+    .buttons {
+      position: relative;
+      height: 80px;
+    }
+
+    button {
+      padding: 14px 28px;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.2s;
+      position: absolute;
+    }
+
+    #yesBtn {
+      background: #ec4899;
+      color: white;
+      left: 0;
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    #noBtn {
+      background: #e5e7eb;
+      color: #374151;
+      right: 0;
+    }
+
+    .note {
+      margin-top: 15px;
+      color: #a855f7;
+      font-weight: bold;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 24px;
+      cursor: pointer;
+      animation: floatUp 6s linear forwards;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(100vh);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-50px);
+        opacity: 0;
+      }
+    }
+
+    .confetti {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      animation: fall 3s linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Wendy, will you be my Valentine? 💕</h1>
+    <div class="score">Hearts Collected: <span id="score">0</span>/5</div>
+
+    <div class="buttons">
+      <button id="yesBtn">Yes 💖</button>
+      <button id="noBtn">No 🙄</button>
+    </div>
+
+    <div class="note">No is not an option btw 😌</div>
+  </div>
+
+<script>
+  const noBtn = document.getElementById("noBtn");
+  const yesBtn = document.getElementById("yesBtn");
+  const scoreEl = document.getElementById("score");
+
+  let score = 0;
+
+  // No button runs away
+  noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+  });
+
+  // Floating hearts
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    document.body.appendChild(heart);
+
+    heart.addEventListener("click", () => {
+      score++;
+      scoreEl.textContent = score;
+      heart.remove();
+
+      if (score >= 5) unlockYes();
+    });
+
+    setTimeout(() => heart.remove(), 6000);
+  }
+
+  setInterval(createHeart, 900);
+
+  // Unlock yes button
+  function unlockYes() {
+    yesBtn.style.opacity = "1";
+    yesBtn.style.pointerEvents = "auto";
+  }
+
+  // Confetti
+  function launchConfetti() {
+    for (let i = 0; i < 120; i++) {
+      const confetti = document.createElement("div");
+      confetti.classList.add("confetti");
+      confetti.style.left = Math.random() * window.innerWidth + "px";
+      confetti.style.background =
+        ["#ff69b4", "#a855f7", "#ec4899", "#f472b6"][
+          Math.floor(Math.random() * 4)
+        ];
+      confetti.style.animationDuration = Math.random() * 2 + 2 + "s";
+      document.body.appendChild(confetti);
+      setTimeout(() => confetti.remove(), 3000);
+    }
+  }
+
+  yesBtn.addEventListener("click", () => {
+    launchConfetti();
+    setTimeout(() => {
+      window.location.href =
+        "https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExNzVlbTlnamV3a2p5YXZ6d292MHRsN2RpanM0azVnZmZ4b2lxNmw0aSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/eUKcDf1G1Yj6Ap7Kyn/giphy.gif";
+    }, 1200);
+  });
+</script>
+
+</body>
+</html>
